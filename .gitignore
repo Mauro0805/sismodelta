@@ -7,15 +7,3 @@ __pycache__/
 *.sqlite-*
 /entrevista-local.txt
 /local/
-
-# A fundação do projeto acompanha o código.
-!/README.md
-!/AGENTS.md
-!/PROJECT_BRIEF.md
-!/GOALS.md
-!/REQUIREMENTS.md
-!/DECISIONS.md
-!/PLANS.md
-!/ROADMAP.md
-!/PROMPTS.md
-!/CHANGELOG.md

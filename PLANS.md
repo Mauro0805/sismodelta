@@ -1,14 +1,15 @@
-# Plano de trabalho
+# Work plan
 
-## Primeira publicação
+## Current state
 
-| Trabalho | Requisitos | Evidência de conclusão |
+The public CLI, frozen datasets, demo, and CI matrix are in place. The repository uses canonical English documentation and provides Brazilian Portuguese translations. The ten foundation documents and their translations are public project references. Private notes belong in `local/`.
+
+| Work | Requirements | Evidence |
 | --- | --- | --- |
-| Organizar a pasta SismoDelta e versionar os documentos de fundação | R6 | Lista dos arquivos rastreados e confirmação do `.gitignore`. |
-| Exportar boletim JSON e reforçar validação da entrada | R1, R5 | Saída da demo e testes da CLI. |
-| Automatizar regressões em Windows e Linux | R2–R6 | Execução local do `unittest` e registro da primeira matriz no GitHub. |
-| Publicar no GitHub | R6 | URL e SHA da branch `main` verificados no remoto. |
+| Keep English and Portuguese documentation in sync | R5, R6 | Cross-links and equivalent CLI instructions. |
+| Protect local material and reproduce demo behavior | R2–R6 | Ignore rules, tracked-file review, and the offline test suite. |
+| Evaluate a portfolio page | G1, G4 | The [roadmap](ROADMAP.md) records scope, hosting limits, and the criterion for a useful page. |
 
-## Retomada
+## Handoff
 
-Após a primeira publicação, o próximo passo depende de evidência de uso. Se houver uma necessidade nova, registre a meta, os requisitos afetados, o próximo passo, os comandos de verificação e qualquer limitação ainda aberta. Consulte o [roadmap](ROADMAP.md) para decidir se a necessidade amplia o escopo.
+For each change, record the goal and requirement, exact commands and results, source files or commit used as evidence, open issues, and the next action. Update the decision, requirement, or roadmap at its source when scope changes.

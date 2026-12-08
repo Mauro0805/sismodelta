@@ -22,9 +22,10 @@ class BulletinTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.db = Path(temporary.name) / "bulletin.sqlite"
 
-    def cli(self, *args, code=0):
+    def cli(self, *args, code=0, language=None):
+        locale_args = ["--lang", language] if language else []
         result = subprocess.run(
-            [sys.executable, "bulletin.py", "--db", str(self.db), *args],
+            [sys.executable, "bulletin.py", "--db", str(self.db), *locale_args, *args],
             cwd=ROOT,
             env={**os.environ, "PYTHONUTF8": "1"},
             encoding="utf-8",
@@ -65,7 +66,7 @@ class BulletinTests(unittest.TestCase):
         invalid["metadata"]["status"] = 200
         invalid["features"][1]["geometry"]["coordinates"] = [140, 40]
         with patch("bulletin.urlopen", return_value=BytesIO(json.dumps(invalid).encode())):
-            with self.assertRaisesRegex(ValueError, "Geometria inválida"):
+            with self.assertRaisesRegex(ValueError, "Invalid geometry"):
                 capture(capture_file)
         self.assertFalse(capture_file.exists())
 
@@ -92,8 +93,8 @@ class BulletinTests(unittest.TestCase):
     def test_text_and_json_show_new_event_and_three_revisions(self):
         self.ingest_demo()
         text = self.cli("report").stdout
-        self.assertIn("magnitude 4.8 -> 5.1, profundidade 12.0 km -> 18.4 km, status automatic -> reviewed", text)
-        self.assertIn("Total | Novos 1 | Revisados 1", text)
+        self.assertIn("magnitude 4.8 -> 5.1, depth 12.0 km -> 18.4 km, status automatic -> reviewed", text)
+        self.assertIn("Total | New 1 | Revised 1", text)
         self.assertNotIn("demo-fora-da-janela", text)
         bulletin = json.loads(self.cli("report", "--format", "json").stdout)
         self.assertTrue(bulletin["ready"])
@@ -114,7 +115,7 @@ class BulletinTests(unittest.TestCase):
         duplicate = self.db.with_name("duplicate.geojson")
         duplicate.write_bytes((ROOT / "demo/second.geojson").read_bytes())
         replay = self.cli("ingest", str(duplicate))
-        self.assertIn("0 capturas e 0 observações", replay.stdout)
+        self.assertIn("0 snapshots and 0 observations", replay.stdout)
         self.assertEqual(self.counts(), (2, 4))
         self.assertEqual(self.cli("report", "--format", "json").stdout, before)
 
@@ -140,15 +141,30 @@ class BulletinTests(unittest.TestCase):
         current = self.load_demo("second")
         current["features"][0]["properties"]["mag"] = 5.9
         collision = self.cli("ingest", self.write_snapshot(current), code=1)
-        self.assertIn("posterior", collision.stderr)
+        self.assertIn("later than the last import", collision.stderr)
         current["metadata"]["generated"] -= 60_000
         self.cli("ingest", self.write_snapshot(current), code=1)
         current["metadata"]["generated"] += 120_000
         current["features"][1]["id"] = current["features"][0]["id"]
         invalid = self.cli("ingest", self.write_snapshot(current), code=1)
-        self.assertIn("repetido", invalid.stderr)
+        self.assertIn("duplicate ID", invalid.stderr)
         self.assertEqual(self.counts(), (2, 4))
         self.assertEqual(self.cli("report", "--format", "json").stdout, before)
+
+    def test_portuguese_text_preserves_language_neutral_json(self):
+        self.ingest_demo()
+        english = self.cli("report").stdout
+        portuguese = self.cli("report", language="pt-BR").stdout
+        self.assertIn("Earthquake bulletin", english)
+        self.assertIn("Boletim de terremotos", portuguese)
+        self.assertIn("profundidade 12.0 km -> 18.4 km", portuguese)
+        self.assertIn("Total | Novos 1 | Revisados 1", portuguese)
+        self.assertIn("0 capturas e 0 observações",
+                      self.cli("ingest", "demo/second.geojson", language="pt-BR").stdout)
+        self.assertEqual(
+            self.cli("report", "--format", "json").stdout,
+            self.cli("report", "--format", "json", language="pt-BR").stdout,
+        )
 
     def test_original_usgs_captures_remain_reproducible(self):
         self.cli("ingest", "snapshots/first.geojson")

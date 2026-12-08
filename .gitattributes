@@ -1,2 +1,2 @@
-# Preserve os bytes usados na auditoria e no hash de reprocessamento.
+# Preserve the original bytes for auditing and replay detection.
 *.geojson -text
