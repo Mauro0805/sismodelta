@@ -7,3 +7,4 @@ __pycache__/
 *.sqlite-*
 /entrevista-local.txt
 /local/
+/site-dist/

@@ -1,0 +1,47 @@
+    <section class="edition" id="$anchor" lang="$language">
+      <div class="hero">
+        <div class="frame hero-inner">
+          <div>
+            <p class="example">$example</p>
+            <$title_tag class="headline">$title</$title_tag>
+            <p class="intro">$intro</p>
+          </div>
+          <aside class="window">
+            <$section_tag class="window-title">$window</$section_tag>
+            <time datetime="$first_iso">$first_date</time>
+            <time datetime="$second_iso">$second_date</time>
+          </aside>
+        </div>
+      </div>
+      <div class="frame results">
+        <div class="changes">
+          <section class="group new">
+            <$section_tag class="group-title"><span class="number">$new_count</span> $new</$section_tag>
+            $new_events
+          </section>
+          <section class="group revised">
+            <$section_tag class="group-title"><span class="number">$revised_count</span> $revised</$section_tag>
+            $revised_events
+          </section>
+        </div>
+        <section class="replay">
+          <$section_tag class="replay-title">$replay_heading</$section_tag>
+          <details>
+            <summary>$replay_summary</summary>
+            <p>$replay_result</p>
+            <table>
+              <caption class="sr-only">$replay_heading</caption>
+              <thead><tr><th scope="col">$field</th><th scope="col">$before</th><th scope="col">$after</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">$counts</th><td>$snapshots_before</td><td>$snapshots_after</td></tr>
+                <tr><th scope="row">$observations</th><td>$observations_before</td><td>$observations_after</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </section>
+        <footer>
+          <a href="./bulletin.json">$json</a>
+          <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php">$source · USGS</a>
+        </footer>
+      </div>
+    </section>

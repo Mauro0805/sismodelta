@@ -1,0 +1,122 @@
+:root {
+  color-scheme: dark;
+  --page: #101a23;
+  --panel: #172531;
+  --line: #364753;
+  --text: #f3f6fa;
+  --muted: #b1c1cd;
+  --mint: #9ee9cc;
+  --amber: #ffd196;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-family: system-ui, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.55; }
+a { color: var(--mint); text-underline-offset: .24em; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 5px; }
+
+.frame { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
+.masthead { border-bottom: 1px solid var(--line); }
+.masthead-inner, nav {
+  display: flex;
+  gap: 1.4rem;
+  align-items: center;
+}
+.masthead-inner { justify-content: space-between; min-height: 4.5rem; }
+.brand {
+  display: inline-flex;
+  gap: .7rem;
+  align-items: center;
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.mark {
+  width: .85rem;
+  height: .85rem;
+  border: 2px solid var(--mint);
+  transform: rotate(45deg);
+}
+nav { font-size: .9rem; }
+
+.hero {
+  background:
+    radial-gradient(ellipse at 100% 20%, #233a43 0%, transparent 60%),
+    linear-gradient(180deg, #172630, var(--page));
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2.5rem;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.example, .window-title {
+  color: var(--mint);
+  font: 650 .875rem / 1.4 var(--mono);
+  letter-spacing: .04em;
+}
+.headline { margin: .8rem 0 1rem; max-width: 17ch; font-size: clamp(2.35rem, 6vw, 4.5rem); line-height: 1.02; letter-spacing: -.06em; }
+.intro { max-width: 39rem; margin: 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.16rem); }
+.window { border-inline-start: 2px solid var(--mint); padding-inline-start: 1rem; }
+.window-title { margin: 0 0 .55rem; }
+.window time {
+  display: block;
+  margin-top: .3rem;
+  color: var(--muted);
+  font: .875rem / 1.55 var(--mono);
+}
+.window time:last-child { color: var(--text); }
+
+.results { padding-block: 2rem 3rem; }
+.changes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.group { --accent: var(--mint); border-top: 3px solid var(--accent); background: var(--panel); }
+.revised { --accent: var(--amber); }
+.group-title {
+  display: flex;
+  gap: .65rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.16rem;
+}
+.number { color: var(--accent); font: 700 1.9rem / 1 var(--mono); }
+.event { padding: 1rem 1.2rem 1.2rem; }
+.event-title { margin: 0; font: 600 1.12rem / 1.45 var(--mono); overflow-wrap: anywhere; }
+.event p { margin: .15rem 0 .75rem; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: .55rem .45rem .55rem 0; text-align: left; overflow-wrap: anywhere; }
+thead th { color: var(--muted); font-weight: 600; }
+tbody tr { border-top: 1px solid var(--line); }
+tbody th { font-weight: 550; }
+td { font-family: var(--mono); }
+.revised td:first-of-type { color: var(--muted); }
+.revised td:last-child { color: var(--amber); }
+
+.replay { margin-top: 1.7rem; }
+.replay-title { margin: 0 0 .6rem; font-size: 1.18rem; }
+details { padding: .75rem 1rem; border: 1px solid var(--line); background: var(--panel); }
+summary { color: var(--mint); font-weight: 650; cursor: pointer; }
+details p { margin: .9rem 0 .5rem; }
+details table { max-width: 28rem; }
+footer { display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; margin-top: 1.2rem; font-size: .9rem; }
+.edition + .edition { border-top: 2px solid var(--line); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 43rem) {
+  .frame { width: calc(100% - 2rem); }
+  .hero-inner, .changes { grid-template-columns: minmax(0, 1fr); }
+  .hero-inner { gap: 1.25rem; }
+  nav { gap: .8rem; }
+}
