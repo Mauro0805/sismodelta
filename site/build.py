@@ -127,8 +127,7 @@ def render_event(event, copy, heading):
 
 def render_section(template, bulletin, previous_counts, final_counts, copy):
     parameters = dict(copy)
-    level = 1 if copy["language"] == "en" else 2
-    parameters.update(title_tag=f"h{level}", section_tag=f"h{level + 1}")
+    parameters.update(title_tag="h1", section_tag="h2", visibility="" if copy["language"] == "en" else " hidden")
     for name, report_key in (("first", "previous_generated_at"), ("second", "current_generated_at")):
         instant = bulletin[report_key]
         parameters[f"{name}_iso"] = instant
@@ -136,7 +135,7 @@ def render_section(template, bulletin, previous_counts, final_counts, copy):
     for kind in ("new", "revised"):
         parameters[f"{kind}_count"] = bulletin["counts"][kind]
         parameters[f"{kind}_events"] = "".join(
-            render_event(event, copy, f"h{level + 2}") for event in bulletin["events"] if event["kind"] == kind
+            render_event(event, copy, "h3") for event in bulletin["events"] if event["kind"] == kind
         )
     parameters.update(
         snapshots_before=previous_counts[0], snapshots_after=final_counts[0],
@@ -162,7 +161,8 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     (output / "index.html").write_text(page.substitute(sections="\n".join(sections)), encoding="utf-8")
     (output / "bulletin.json").write_text(raw, encoding="utf-8", newline="\n")
-    shutil.copyfile(HERE / "style.css", output / "style.css")
+    for asset in ("style.css", "language.js"):
+        shutil.copyfile(HERE / asset, output / asset)
     print(f"Static demo built at {output.resolve()}")
 
 

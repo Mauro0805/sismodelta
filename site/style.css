@@ -43,6 +43,16 @@ a:hover { color: var(--text); }
   transform: rotate(45deg);
 }
 nav { font-size: .9rem; }
+#language {
+  padding: .35rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  background: var(--panel);
+  color: var(--mint);
+  font: inherit;
+  cursor: pointer;
+}
+#language:hover { color: var(--text); border-color: var(--mint); }
 
 .hero {
   background:
