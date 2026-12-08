@@ -1,0 +1,18 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {"generated": 1767225660000, "count": 2, "title": "Amostra sintética"},
+  "features": [
+    {
+      "type": "Feature",
+      "id": "demo-revisado",
+      "properties": {"place": "Região de demonstração A", "mag": 5.1, "status": "reviewed"},
+      "geometry": {"type": "Point", "coordinates": [-70, -20, 18.4]}
+    },
+    {
+      "type": "Feature",
+      "id": "demo-novo",
+      "properties": {"place": "Região de demonstração C", "mag": 4.7, "status": "automatic"},
+      "geometry": {"type": "Point", "coordinates": [161, -10, 10]}
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Preserve os bytes usados na auditoria e no hash de reprocessamento.
+*.geojson -text
